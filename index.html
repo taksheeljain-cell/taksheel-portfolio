@@ -315,13 +315,13 @@ function layout(){
   if(phone) $$('.pic').forEach(e=>e.style.height=Math.round((pw-40)*.527/L)*L+'px');
   grow();
   if(phone){                                  // fit the words between the menu and the paper
-    const set=(k,v)=>root.style.setProperty(k,v+'px'), wall=$('.cloth').offsetHeight-34;
+    const set=(k,v)=>root.style.setProperty(k,v+'px'), wall=$('.cloth').offsetHeight-46;
     set('--pw',Math.min(pw,W-36)); set('--dw',Math.max(120,cx-S*6.7-24));
     $$('[data-t]').forEach(splitLines);
     const words=$('.desk',says.home).offsetHeight, end=side?wall:Math.min(wall,rollY-PEEK-14), room=end-navH-12;
     const hs=Math.max(20,Math.min(W*.17,side?room/3.8:(room-words-16)/3.8)), used=hs*3.8+(side?0:16+words);
     const ht=navH+10+Math.max(0,(room-used)*.42);
-    root.style.setProperty('--hs',hs+'px'); set('--ht',ht); set('--dt',side?wall+34+18:ht+hs*3.8+16);
+    root.style.setProperty('--hs',hs+'px'); set('--ht',ht); set('--dt',side?wall+46+18:ht+hs*3.8+16);
   }else{ root.style.removeProperty('--hs'); $$('[data-t]').forEach(splitLines) }
   measure(); wake();
 }
